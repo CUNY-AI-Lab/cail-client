@@ -14,6 +14,8 @@ export type {
   CailModelTier,
   CailPricingState,
 } from "./catalog.js";
+export { createTopModelPicker, pickTopModel } from "./top-model.js";
+export type { CailCatalogReader } from "./top-model.js";
 export { parseCailQuotaSnapshot } from "./quota.js";
 export type {
   CailQuota,
