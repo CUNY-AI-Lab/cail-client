@@ -127,6 +127,25 @@ const catalog = await cail.getCatalogSnapshot({ modality: "all" });
 const quota = await cail.getQuota(apiKey);
 ```
 
+### Follow the Gateway's top pick
+
+An app that doesn't let people choose a model can use the first model the Gateway
+recommends, so a reviewed change to the Gateway's featured list moves the app too:
+
+```ts
+const topModel = createTopModelPicker(["function-calling"]);
+
+const model = (await topModel(cail))?.id ?? "deepseek-v4.1-flash-1214";
+```
+
+Create the picker once, at module scope. It considers active, recommended chat
+models with every capability you name, takes the one with the lowest `order`, and
+remembers that catalog row for five minutes. If the catalog can't be read, or no
+model qualifies, it keeps the last choice and tries again after 30 seconds. It
+returns `undefined` only before its first choice, so keep a built-in model ID for
+that case. `pickTopModel(catalog, needs)` applies the same rule to a catalog you
+already have. Added in version 6.4.
+
 ## Errors
 
 Non-success Gateway responses become `CailError` values with `code`, `type`,
